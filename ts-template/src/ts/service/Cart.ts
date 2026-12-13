@@ -20,11 +20,9 @@ export default class Cart {
     }
 
     getTotalPrice(): number {
-        let itemPrice = 0;
-
-        this._items.forEach((item) => {
-            itemPrice += item.price;
-        })
+        let itemPrice = this._items.reduce((acc, item) => {
+            return acc + item.price;
+        }, 0);   
 
         return itemPrice;
     }
@@ -35,11 +33,15 @@ export default class Cart {
         return result - discountOfTotalPrice;
     }
 
-    removeProduct(id: number): void {     
+    removeProduct(id: number): void {   
+        this._items = this._items.filter(item => item.id !== id) 
+    }
+
+    decrementQuantity(id: number): void {
         const indexItem = this._items.findIndex((item) => item.id === id);
 
         if(indexItem !== -1) {
             this._items.splice(indexItem, 1);
-        }        
+        }
     }
 }

@@ -183,3 +183,57 @@ test('ignore nonexistent id', () => {
 
   expect(result).toBe(true);  
 });
+
+test('decrement quantity in cart', () => {
+  const cart = new Cart();
+  const gadget = new Gadget(
+    464646,
+    'Honor X',
+    45000,
+    'China',    
+  );
+    const gadgetAnother = new Gadget(
+    464646,
+    'Honor X',
+    45000,
+    'China',    
+  );
+
+  cart.add(gadget);
+  cart.add(gadgetAnother);
+  cart.decrementQuantity(464646);
+
+  expect(cart.items.length).toBe(1);
+});
+
+test('remove last item from cart', () => {
+  const cart = new Cart();
+  const gadget = new Gadget(
+    464646,
+    'Honor X',
+    45000,
+    'China',    
+  );
+
+  cart.add(gadget);
+  cart.decrementQuantity(464646);
+  
+  expect(cart.items.length).toBe(0);
+});
+
+test('ignore nonexistent id in decrementQuantity', () => {
+  const cart = new Cart();
+  const gadget = new Gadget(
+    464646,
+    'Honor X',
+    45000,
+    'China',
+  );
+
+  cart.add(gadget);
+  cart.decrementQuantity(999999);
+
+  const result = cart.items.some(item => item.id === 464646);
+
+  expect(result).toBe(true);  
+});
